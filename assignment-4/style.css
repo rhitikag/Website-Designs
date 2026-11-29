@@ -1,0 +1,406 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@700&family=Plus+Jakarta+Sans:wght@300;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Helvetica Neue', sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
+main {
+  display: grid;
+  height: 100%;
+  width: 100%;
+  grid-template-columns: 0.01fr 1.4fr 1.5fr;
+  grid-template-areas: "c1 c2 c3";
+  gap: 20px;
+  padding: 20px;
+}
+
+
+
+.c1{
+  width: 40px;
+  background-color: white;
+  grid-area: c1;
+  display: grid;
+  gap: 10px;
+  grid-template-areas: c1;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-direction: column;
+  padding-top: 200px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+
+}
+
+.c1 p{
+  font-size: 15px;
+  transform: rotate(270deg);
+  font-weight: 600;
+}
+.c2{
+  background-color:mediumpurple;
+  grid-area: c2;
+  display: grid;
+  grid-template-rows:0.2fr 1.8fr 1fr ;
+  grid-template-areas: 
+  "r1 r1"
+  "prof prof"
+  "name disc";
+
+  gap: 20px;
+  padding: 10px;
+}
+
+.prof{
+  position: relative;
+  background-color: mediumpurple;
+  width: 320px;
+  height: 320px;
+  transform: translateX(125px);
+  grid-area: prof;
+  border-radius: 500px;
+  border: 5px solid white;
+}
+
+.prof::before {
+  aspect-ratio: 1/1;
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240px;
+  background-color: plum; 
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+}
+
+.prof img{
+  position: absolute;
+  width: 240px;
+  transform: translate(44px, -50px);
+}
+
+.name{
+  background-color: mediumpurple;
+  grid-area: name;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transform: translateY(-10px);
+}
+
+.disc{
+  background-color: transparent;
+  grid-area: disc;
+}
+
+.disc img{
+  width: 160px;
+  object-position: center;
+  object-fit: contain;
+  transform: translate(65px, 10px);
+}
+
+.pr {
+  position: relative;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 16px;
+  padding-right: 28px;
+  overflow: hidden;
+}
+
+
+
+h1 {
+  font-family: 'Archivo Narrow', 'Helvetica Neue', sans-serif;
+  font-size: 155px;
+  font-weight: 700;
+  line-height: 82px;
+  letter-spacing: 2px;
+  color: black;
+  width: 100%;
+  display: block;
+  transform: scale(1, 0.8);
+  transform-origin: left center;
+  white-space: nowrap;
+}
+
+
+
+.c3 {
+  background-color: transparent;
+  grid-area: c3;
+  display: grid;
+  grid-template-rows: 130px 2fr 1fr;
+  overflow: hidden;
+}
+
+
+.ri {
+  grid-area: ri;
+  min-height: 0;
+  margin: 10px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 28px;
+  overflow: hidden;
+  font-family: 'Plus Jakarta Sans', 'Helvetica Neue', sans-serif;
+}
+
+.attack,
+.death {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+
+.attack {
+  background-color:violet; /* blue */
+  color: white;
+}
+
+.death {
+  background-color:cornflowerblue; /* red */
+  color: white;
+}
+
+.death .stat-num{
+  transform: translateX( -7px);
+}
+
+.stat-num {
+  font-size: clamp(28px, 3.2vw, 44px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.stat-label {
+  margin-top: 6px;
+  font-size: clamp(14px, 1.3vw, 18px);
+  font-weight: 300;
+  opacity: 0.9;
+}
+
+/* Subtle top-right corner bracket like the reference card */
+.corner-mark {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 14px;
+  height: 14px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  opacity: 0.55;
+}
+
+.flam {
+  background-color:transparent;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-areas: 
+  "le ri" ;
+  gap: 10px;
+  padding: 10px;
+}
+
+.le{
+  background-color: bisque;
+  grid-area: le;
+  margin: 10px;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.ri {
+  background-color: darkorchid;
+  grid-area: ri;
+  min-height: 0;
+  margin: 10px 10px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 200;
+  letter-spacing: -0.015em;
+}
+
+
+
+.bott-card {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 16px; /* tightened from 100px so both cards have breathing room */
+  padding: 10px;
+  min-height: 0;
+  min-width: 0;
+  font-family: 'Plus Jakarta Sans', 'Helvetica Neue', sans-serif;
+}
+
+.lef,
+.rig {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+/* Left card: centered icon + label */
+.lef {
+  background-image: url(./assets/spider.png);
+  background-position:center;
+  background-repeat: no-repeat;
+  background-size:cover;
+  background-color:black;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+}
+
+.lef-icon {
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1;
+}
+
+.lef-icon img{
+  width: 100px;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.lef-label {
+  font-size: clamp(13px, 1.2vw, 16px);
+  font-weight: 400;
+  opacity: 0.95;
+}
+
+.rig {
+  background-color: transparent;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+}
+
+.rig-media {
+  background-color: #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  min-width: 0;
+}
+
+.rig-media img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.rig-content {
+  position: relative;
+  background-color: plum;
+  color: rgb(88, 88, 88);
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.rig-num {
+  font-size: clamp(24px, 2.6vw, 36px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.rig-sub {
+  margin-top: 4px;
+  font-size: clamp(11px, 1vw, 13px);
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+.rig-title {
+  margin-top: 2px;
+  font-size: clamp(14px, 1.3vw, 18px);
+  font-weight: 300;
+}
+
+.corner-mark {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 12px;
+  height: 12px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  opacity: 0.55;
+}
+
+video{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  
+}
+
+
+#greet{
+
+  font-size: 50px;
+  font-weight:lighter;
+  color: white;
+  letter-spacing: 5px;
+}
+
+#fullname{
+
+  font-size: 44px;
+  font-weight: 500;
+  letter-spacing: -2px;
+  color: white;
+}
+
+.r1 {
+  z-index: 5;
+  background-color: white;
+  grid-area: r1;
+  width: 140px;
+  height: 50px;
+  transform: translate(-10px, -10px);
+  clip-path: polygon(
+    0px 0px,
+    140px 0px,
+    108px 50px,
+    0px 50px
+  );
+}
+
+.r1 p{
+  transform: translate(10px, 10px);
+}
